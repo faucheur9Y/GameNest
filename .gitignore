@@ -1,0 +1,16 @@
+# Fichiers générés par Visual Studio / .NET (ils se recréent à la compilation)
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.rsuser
+
+# Fichiers de publication
+publish/
+*.pubxml.user
+
+# Divers
+*.log
+Thumbs.db
+Desktop.ini

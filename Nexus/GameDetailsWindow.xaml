@@ -1,0 +1,212 @@
+﻿<Window x:Class="Nexus.GameDetailsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Fiche du jeu - Nexus"
+        Width="860"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        Background="#0D0F17"
+        Foreground="White"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <!-- Case de statistique (temps de jeu, dernière partie...) -->
+        <Style x:Key="StatTile" TargetType="{x:Type Border}">
+            <Setter Property="Background" Value="#161823"/>
+            <Setter Property="BorderBrush" Value="#262838"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="16,14"/>
+        </Style>
+
+        <Style x:Key="StatLabel" TargetType="{x:Type TextBlock}">
+            <Setter Property="Foreground" Value="#85899D"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+
+        <Style x:Key="StatValue" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+        </Style>
+
+        <!-- Texte sélectionnable (chemin, dossier) -->
+        <Style x:Key="InfoBox" TargetType="{x:Type TextBox}" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="Background" Value="#161823"/>
+            <Setter Property="BorderBrush" Value="#262838"/>
+            <Setter Property="Foreground" Value="#C5C7D5"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Padding" Value="8,0"/>
+            <Setter Property="Margin" Value="0,0,0,14"/>
+        </Style>
+    </Window.Resources>
+
+    <StackPanel>
+
+        <!-- ============================== EN-TÊTE ============================== -->
+        <Grid Height="300">
+
+            <!-- Fond : la jaquette en grand, assombrie -->
+            <Border>
+                <Border.Background>
+                    <ImageBrush x:Name="BackgroundCover"
+                                Stretch="UniformToFill"
+                                AlignmentY="Top"
+                                Opacity="0.3"/>
+                </Border.Background>
+            </Border>
+
+            <Border>
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#800D0F17" Offset="0"/>
+                        <GradientStop Color="#FF0D0F17" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+            </Border>
+
+            <Grid Margin="30,30,30,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Jaquette -->
+                <Border Width="164" Height="246"
+                        CornerRadius="12"
+                        Background="#20222F"
+                        BorderBrush="#303344"
+                        BorderThickness="1">
+                    <Grid>
+                        <TextBlock x:Name="InitialsText"
+                                   FontSize="48"
+                                   FontWeight="ExtraBold"
+                                   Foreground="#3A3D52"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                        <Border CornerRadius="11">
+                            <Border.Background>
+                                <ImageBrush x:Name="CoverImage" Stretch="UniformToFill"/>
+                            </Border.Background>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- Nom + boutons -->
+                <StackPanel Grid.Column="1"
+                            Margin="28,0,0,0"
+                            VerticalAlignment="Bottom">
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Border CornerRadius="6"
+                                Padding="10,4"
+                                Background="{DynamicResource AccentBrush}">
+                            <TextBlock x:Name="PlatformText"
+                                       FontSize="12"
+                                       FontWeight="Bold"/>
+                        </Border>
+
+                        <Border x:Name="NotInstalledBadge"
+                                CornerRadius="6"
+                                Padding="10,4"
+                                Margin="8,0,0,0"
+                                Background="#3A2A12">
+                            <TextBlock Text="NON INSTALLÉ"
+                                       FontSize="12"
+                                       FontWeight="Bold"
+                                       Foreground="#FBBF24"/>
+                        </Border>
+                    </StackPanel>
+
+                    <TextBlock x:Name="NameText"
+                               FontSize="32"
+                               FontWeight="Bold"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,20"/>
+
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="PlayButton"
+                                Click="Play_Click"
+                                Background="{DynamicResource AccentBrush}"
+                                FontSize="15"
+                                FontWeight="Bold"
+                                Height="44"
+                                Padding="34,0"
+                                Margin="0,0,10,0"/>
+
+                        <Button x:Name="FavoriteButton"
+                                Click="Favorite_Click"
+                                Height="44"
+                                Padding="18,0"
+                                Margin="0,0,10,0"/>
+
+                        <Button Content="✎   Modifier"
+                                Click="Edit_Click"
+                                Height="44"
+                                Padding="18,0"
+                                Margin="0,0,10,0"/>
+
+                        <Button x:Name="OpenFolderButton"
+                                Content="📁   Ouvrir le dossier"
+                                Click="OpenFolder_Click"
+                                Height="44"
+                                Padding="18,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Grid>
+
+        <!-- ============================== STATISTIQUES ============================== -->
+        <Grid Margin="30,6,30,22">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource StatTile}">
+                <StackPanel>
+                    <TextBlock Text="⏱  TEMPS DE JEU" Style="{StaticResource StatLabel}"/>
+                    <TextBlock x:Name="PlayTimeText" Style="{StaticResource StatValue}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource StatTile}">
+                <StackPanel>
+                    <TextBlock Text="▶  DERNIÈRE PARTIE" Style="{StaticResource StatLabel}"/>
+                    <TextBlock x:Name="LastPlayedText" Style="{StaticResource StatValue}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="4" Style="{StaticResource StatTile}">
+                <StackPanel>
+                    <TextBlock Text="＋  AJOUTÉ LE" Style="{StaticResource StatLabel}"/>
+                    <TextBlock x:Name="AddedText" Style="{StaticResource StatValue}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="6" Style="{StaticResource StatTile}">
+                <StackPanel>
+                    <TextBlock Text="◈  STATUT" Style="{StaticResource StatLabel}"/>
+                    <TextBlock x:Name="StatusText" Style="{StaticResource StatValue}"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- ============================== INFOS ============================== -->
+        <StackPanel Margin="30,0,30,26">
+            <TextBlock Text="Dossier d'installation" Style="{StaticResource StatLabel}"/>
+            <TextBox x:Name="FolderBox" Style="{StaticResource InfoBox}"/>
+
+            <TextBlock Text="Lancement" Style="{StaticResource StatLabel}"/>
+            <TextBox x:Name="LaunchBox" Style="{StaticResource InfoBox}" Margin="0"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
