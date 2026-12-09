@@ -101,7 +101,7 @@ namespace Nexus
             {
                 MessageBox.Show(
                     "Ajoute ta clé SteamGridDB dans les Paramètres pour rechercher une jaquette.",
-                    "Nexus", MessageBoxButton.OK, MessageBoxImage.Information);
+                    "GameNest", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
@@ -115,7 +115,7 @@ namespace Nexus
                 if (cover == null)
                 {
                     MessageBox.Show("Aucune jaquette trouvée pour « " + search.Name + " ».",
-                        "Nexus", MessageBoxButton.OK, MessageBoxImage.Information);
+                        "GameNest", MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
 
@@ -152,13 +152,13 @@ namespace Nexus
 
             if (name == "")
             {
-                MessageBox.Show("Le nom du jeu ne peut pas être vide.", "Nexus");
+                MessageBox.Show("Le nom du jeu ne peut pas être vide.", "GameNest");
                 return;
             }
 
             if (installed && path == "")
             {
-                MessageBox.Show("Indique le chemin du jeu, ou décoche « Le jeu est installé ».", "Nexus");
+                MessageBox.Show("Indique le chemin du jeu, ou décoche « Le jeu est installé ».", "GameNest");
                 return;
             }
 

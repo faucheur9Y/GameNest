@@ -215,7 +215,7 @@ namespace Nexus
                     await Task.Run(() => LauncherScanner.ScanAll(knownFolders));
 
                 LauncherScanner.Log("");
-                LauncherScanner.Log("--- Ajout dans Nexus ---");
+                LauncherScanner.Log("--- Ajout dans GameNest ---");
 
                 // Jeux que l'utilisateur a supprimés : on ne les remet pas
                 HashSet<string> ignored = new HashSet<string>(NexusSettings.Load().IgnoredGameIds);
@@ -294,7 +294,7 @@ namespace Nexus
                             g.ExternalId == detected.Id ||
                             string.Equals(g.Name, detected.Name, StringComparison.OrdinalIgnoreCase)))
                     {
-                        LauncherScanner.Log("✗ " + detected.Name + " : déjà dans Nexus");
+                        LauncherScanner.Log("✗ " + detected.Name + " : déjà dans GameNest");
                         continue;
                     }
 
@@ -329,8 +329,8 @@ namespace Nexus
                     MessageBox.Show(
                         steamGames.Count + epicGames.Count + otherGames.Count == 0
                             ? "Aucun jeu installé n'a été trouvé."
-                            : "Tous tes jeux sont déjà dans Nexus.",
-                        "Nexus", MessageBoxButton.OK, MessageBoxImage.Information);
+                            : "Tous tes jeux sont déjà dans GameNest.",
+                        "GameNest", MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
 
@@ -351,7 +351,7 @@ namespace Nexus
                     ShowStatus("✓ " + added.Count + (added.Count > 1 ? " nouveaux jeux ajoutés" : " nouveau jeu ajouté"));
                 else
                     MessageBox.Show(summary.ToString(),
-                        "Nexus", MessageBoxButton.OK, MessageBoxImage.Information);
+                        "GameNest", MessageBoxButton.OK, MessageBoxImage.Information);
 
                 // Jaquettes des nouveaux jeux
                 ImportButton.Content = "Jaquettes...";
@@ -377,13 +377,13 @@ namespace Nexus
                 {
                     MessageBox.Show(
                         "Pour avoir les jaquettes des jeux qui ne viennent pas de Steam, ajoute ta clé SteamGridDB dans les Paramètres.",
-                        "Nexus", MessageBoxButton.OK, MessageBoxImage.Information);
+                        "GameNest", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
             }
             catch (Exception ex)
             {
                 if (!silent)
-                    MessageBox.Show("Erreur pendant l'import : " + ex.Message, "Nexus",
+                    MessageBox.Show("Erreur pendant l'import : " + ex.Message, "GameNest",
                         MessageBoxButton.OK, MessageBoxImage.Error);
             }
             finally
@@ -422,7 +422,7 @@ namespace Nexus
 
             Window dialog = new Window
             {
-                Title = "Jaquettes automatiques - Nexus",
+                Title = "Jaquettes automatiques - GameNest",
                 Width = 500,
                 SizeToContent = SizeToContent.Height,
                 WindowStartupLocation = WindowStartupLocation.CenterOwner,
@@ -445,7 +445,7 @@ namespace Nexus
 
             TextBlock text = new TextBlock
             {
-                Text = "Nexus récupère tout seul les jaquettes des jeux Steam. " +
+                Text = "GameNest récupère tout seul les jaquettes des jeux Steam. " +
                        "Pour les autres plateformes, il utilise SteamGridDB : crée un compte gratuit, " +
                        "puis colle ta clé API ici.",
                 TextWrapping = TextWrapping.Wrap,
@@ -522,7 +522,7 @@ namespace Nexus
             {
                 if (string.IsNullOrWhiteSpace(keyBox.Text))
                 {
-                    MessageBox.Show("Colle ta clé API, ou clique sur « Plus tard ».", "Nexus");
+                    MessageBox.Show("Colle ta clé API, ou clique sur « Plus tard ».", "GameNest");
                     return;
                 }
 
@@ -933,7 +933,7 @@ namespace Nexus
                 bool imported = game.ImportKey != "";
 
                 MessageBoxResult result = MessageBox.Show(
-                    "Supprimer " + game.Name + " de Nexus ?" +
+                    "Supprimer " + game.Name + " de GameNest ?" +
                     (imported ? "\n\nLe jeu ne sera plus importé automatiquement " +
                                 "(tu peux annuler ça dans les Paramètres)." : ""),
                     "Confirmation",

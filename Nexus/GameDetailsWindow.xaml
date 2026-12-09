@@ -1,7 +1,7 @@
 ﻿<Window x:Class="Nexus.GameDetailsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Fiche du jeu - Nexus"
+        Title="Fiche du jeu - GameNest"
         Width="860"
         SizeToContent="Height"
         WindowStartupLocation="CenterOwner"

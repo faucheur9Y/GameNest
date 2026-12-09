@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>nexus.ico</ApplicationIcon>
+
+    <!-- Infos visibles dans les propriétés du .exe (clic droit > Propriétés > Détails) -->
+    <!-- Nom du fichier .exe : GameNest.exe -->
+    <AssemblyName>GameNest</AssemblyName>
+    <RootNamespace>Nexus</RootNamespace>
+
+    <Product>GameNest</Product>
+    <AssemblyTitle>GameNest - Gaming Library</AssemblyTitle>
+    <Description>Lanceur qui regroupe tous tes jeux PC au même endroit.</Description>
+    <Company>faucheur</Company>
+    <Authors>faucheur</Authors>
+    <Copyright>© 2026 faucheur</Copyright>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Icône affichée dans la barre de titre et la barre des tâches -->
+    <Resource Include="nexus.ico" />
+  </ItemGroup>
+
+</Project>

@@ -67,7 +67,7 @@ namespace Nexus
             lock (log)
                 log.Clear();
 
-            Log("=== Scan Nexus du " + DateTime.Now + " ===");
+            Log("=== Scan GameNest du " + DateTime.Now + " ===");
 
             List<DetectedGame> found = new List<DetectedGame>();
             List<UninstallEntry> uninstall = ReadUninstallEntries();

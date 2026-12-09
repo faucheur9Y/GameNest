@@ -40,7 +40,7 @@ namespace Nexus
 
             MessageBox.Show(
                 "Paramètres enregistrés !",
-                "Nexus",
+                "GameNest",
                 MessageBoxButton.OK,
                 MessageBoxImage.Information
             );

@@ -119,7 +119,7 @@ namespace Nexus
             }
             catch
             {
-                MessageBox.Show("Impossible d'ouvrir le dossier.", "Nexus");
+                MessageBox.Show("Impossible d'ouvrir le dossier.", "GameNest");
             }
         }
     }

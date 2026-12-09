@@ -14,3 +14,8 @@ publish/
 *.log
 Thumbs.db
 Desktop.ini
+Installer/Output/
+
+# Outils perso (pas dans le dépôt)
+envoyer-sur-github.bat
+docs/Capture*
