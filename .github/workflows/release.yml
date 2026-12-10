@@ -1,0 +1,73 @@
+# Publier une nouvelle version : onglet Actions > "Publier une version" > Run workflow
+name: Publier une version
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Numéro de version (ex : 1.1.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Compiler et créer l'installateur
+    runs-on: windows-latest
+    env:
+      VERSION: ${{ inputs.version }}
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Vérifier le numéro de version
+        shell: pwsh
+        run: |
+          if ($env:VERSION -notmatch '^\d+\.\d+\.\d+$') {
+            throw "Numéro de version invalide : '$env:VERSION'. Utilise le format 1.2.3"
+          }
+
+      - name: Installer .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Compiler GameNest.exe
+        shell: pwsh
+        run: |
+          dotnet publish Nexus/GameNest.csproj -p:PublishProfile=Nexus "-p:Version=$env:VERSION"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-ChildItem Publish
+
+      - name: Créer l'installateur (Inno Setup)
+        shell: pwsh
+        run: |
+          function Find-Iscc {
+            Get-ChildItem -Path "${env:ProgramFiles(x86)}", "$env:ProgramFiles" -Filter ISCC.exe -Recurse -Depth 2 -ErrorAction SilentlyContinue |
+              Select-Object -First 1
+          }
+          $iscc = Find-Iscc
+          if (-not $iscc) { choco install innosetup -y --no-progress; $iscc = Find-Iscc }
+          if (-not $iscc) { throw "Inno Setup introuvable" }
+          & $iscc.FullName "/DMyAppVersion=$env:VERSION" "Installer\Nexus.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      # ---- Signature du code (SignPath) : à ajouter ici quand le projet sera accepté ----
+
+      - name: Garder une copie de l'installateur
+        uses: actions/upload-artifact@v4
+        with:
+          name: GameNest-Setup-${{ inputs.version }}
+          path: Installer/Output/*.exe
+
+      - name: Préparer la Release (brouillon)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ inputs.version }}
+          name: GameNest ${{ inputs.version }}
+          target_commitish: ${{ github.sha }}
+          draft: true
+          files: Installer/Output/*.exe
