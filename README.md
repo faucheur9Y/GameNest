@@ -57,6 +57,14 @@ Pour les autres plateformes, GameNest utilise SteamGridDB :
 2. Va dans **Preferences → API** et génère une clé
 3. Colle-la dans GameNest (**Paramètres → Clé API SteamGridDB**)
 
+## 🗑️ Désinstaller
+
+**Paramètres Windows → Applications → Applications installées → GameNest → Désinstaller.**
+
+## 🔒 Confidentialité
+
+Pas de compte, pas de publicité, pas de télémétrie : GameNest se connecte à Internet seulement pour télécharger les jaquettes (désactivable dans les Paramètres). Détails : [Politique de confidentialité](PRIVACY.md).
+
 ## 💾 Où sont mes données ?
 
 Ta bibliothèque et tes réglages sont dans `%LocalAppData%\Nexus\` :
@@ -87,6 +95,10 @@ Les versions officielles sont compilées automatiquement par GitHub :
 2. Onglet **Actions** → **Publier une version** → **Run workflow** → tape le numéro (ex : `1.1.0`)
 3. Quelques minutes plus tard, une Release en **brouillon** apparaît dans **Releases**, avec l'installateur dedans
 4. Écris la description et clique sur **Publish release**
+
+## 🔏 Code signing policy
+
+Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org) (demande en cours). Voir la [Code signing policy](CODE_SIGNING.md).
 
 ## 📄 Licence
 

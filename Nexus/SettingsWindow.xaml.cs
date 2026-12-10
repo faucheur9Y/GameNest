@@ -18,6 +18,7 @@ namespace Nexus
             ApiKeyBox.Text = settings.SteamGridDBApiKey;
 
             AutoImportBox.IsChecked = settings.AutoImportOnStartup;
+            DownloadCoversBox.IsChecked = settings.DownloadCoversOnline;
             UpdateIgnoredButton();
 
             ThemeBox.SelectedIndex = settings.Theme switch
@@ -33,6 +34,7 @@ namespace Nexus
         {
             settings.SteamGridDBApiKey = ApiKeyBox.Text.Trim();
             settings.AutoImportOnStartup = AutoImportBox.IsChecked == true;
+            settings.DownloadCoversOnline = DownloadCoversBox.IsChecked == true;
             settings.Theme = ((ComboBoxItem)ThemeBox.SelectedItem).Content.ToString();
             if (Owner is MainWindow mainWindow)
                 mainWindow.ApplyTheme(settings.Theme);

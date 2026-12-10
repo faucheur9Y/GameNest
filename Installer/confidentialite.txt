@@ -1,0 +1,26 @@
+﻿POLITIQUE DE CONFIDENTIALITÉ DE GAMENEST
+========================================
+
+GameNest fonctionne entièrement sur ton PC.
+
+- Pas de compte, pas de publicité, pas de statistiques, pas de télémétrie.
+- Aucune donnée personnelle n'est envoyée au développeur.
+- Ta bibliothèque et tes réglages restent sur ton PC
+  (dossier %LocalAppData%\Nexus).
+- Pour trouver tes jeux, GameNest lit les informations des launchers
+  (Steam, Epic, GOG, Ubisoft, EA, Battle.net, Riot, Rockstar, Amazon, Xbox)
+  sur ton PC uniquement.
+
+CONNEXIONS À INTERNET
+GameNest se connecte à Internet seulement pour télécharger les jaquettes :
+- serveurs d'images de Steam (Valve) : le numéro Steam du jeu ;
+- SteamGridDB, seulement si tu ajoutes ta clé API : le nom du jeu et ta clé.
+
+Tu peux désactiver ces téléchargements dans :
+Paramètres > Bibliothèque > « Télécharger automatiquement les jaquettes ».
+
+Politique complète :
+https://github.com/faucheur9Y/GameNest/blob/master/PRIVACY.md
+
+DÉSINSTALLATION
+Paramètres Windows > Applications > Applications installées > GameNest > Désinstaller.

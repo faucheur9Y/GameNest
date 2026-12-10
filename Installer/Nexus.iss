@@ -42,6 +42,9 @@ SetupIconFile=..\Nexus\nexus.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 UninstallDisplayName={#MyAppName}
 
+; Politique de confidentialité affichée pendant l'installation
+InfoBeforeFile=confidentialite.txt
+
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern

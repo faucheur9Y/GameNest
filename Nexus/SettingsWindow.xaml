@@ -77,6 +77,11 @@
                       Foreground="#D0D0DE"
                       Margin="0,0,0,12"/>
 
+            <CheckBox x:Name="DownloadCoversBox"
+                      Content="Télécharger automatiquement les jaquettes (Steam et SteamGridDB)"
+                      Foreground="#D0D0DE"
+                      Margin="0,0,0,12"/>
+
             <StackPanel Orientation="Horizontal">
                 <Button x:Name="ResetIgnoredButton"
                         Click="ResetIgnored_Click"

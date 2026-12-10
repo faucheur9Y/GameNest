@@ -11,6 +11,7 @@ namespace Nexus
         public string SortMode { get; set; } = "name";
         public bool ApiKeyPromptDismissed { get; set; }      // "Plus tard" cliqué au démarrage
         public bool AutoImportOnStartup { get; set; } = true; // chercher les nouveaux jeux à l'ouverture
+        public bool DownloadCoversOnline { get; set; } = true; // jaquettes depuis Steam / SteamGridDB
 
         // Jeux importés puis supprimés par l'utilisateur : on ne les réimporte plus
         // (ex : "steam:730", "epic:Fortnite", "riot:valorant")
@@ -54,4 +55,4 @@ namespace Nexus
             );
         }
     }
-}
+}

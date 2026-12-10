@@ -146,6 +146,10 @@ namespace Nexus
         {
             NexusSettings settings = NexusSettings.Load();
 
+            // L'utilisateur a désactivé les téléchargements en ligne
+            if (!settings.DownloadCoversOnline)
+                return;
+
             SteamGridDBService? service = null;
 
             if (!string.IsNullOrWhiteSpace(settings.SteamGridDBApiKey))
@@ -366,7 +370,8 @@ namespace Nexus
                     ? null
                     : new SteamGridDBService(settings.SteamGridDBApiKey);
 
-                foreach (Game game in added)
+                // (aucun téléchargement si l'utilisateur l'a désactivé dans les Paramètres)
+                foreach (Game game in settings.DownloadCoversOnline ? added : new List<Game>())
                 {
                     string? cover = await FindCoverAsync(game, service);
 
@@ -378,7 +383,7 @@ namespace Nexus
                     }
                 }
 
-                if (!silent && epicAdded + otherAdded.Values.Sum() > 0 && service == null)
+                if (!silent && settings.DownloadCoversOnline && epicAdded + otherAdded.Values.Sum() > 0 && service == null)
                 {
                     MessageBox.Show(
                         "Pour avoir les jaquettes des jeux qui ne viennent pas de Steam, ajoute ta clé SteamGridDB dans les Paramètres.",
@@ -725,8 +730,8 @@ namespace Nexus
         {
             NexusSettings settings = NexusSettings.Load();
 
-            // Pas de clé : pas de jaquette automatique (la carte affiche les initiales du jeu)
-            if (string.IsNullOrWhiteSpace(settings.SteamGridDBApiKey))
+            // Pas de clé, ou téléchargements désactivés : la carte affiche les initiales du jeu
+            if (!settings.DownloadCoversOnline || string.IsNullOrWhiteSpace(settings.SteamGridDBApiKey))
                 return;
 
             try
