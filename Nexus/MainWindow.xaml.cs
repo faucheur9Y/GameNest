@@ -115,6 +115,11 @@ namespace Nexus
             NexusSettings settings = NexusSettings.Load();
             ApplyTheme(settings.Theme);
             SelectSortMode(settings.SortMode);
+
+            // Numéro de version (donné automatiquement à la compilation)
+            Version? version = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
+            if (version != null)
+                VersionText.Text = "GAMENEST  •  VERSION " + version.Major + "." + version.Minor + "." + version.Build;
             LoadGames();
             RefreshGames();
 

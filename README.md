@@ -37,9 +37,14 @@
 2. Lance l'installateur (pas besoin des droits administrateur)
 3. Au premier lancement, clique sur **« Importer mes jeux »** : c'est tout !
 
-> **Windows affiche « Windows a protégé votre PC » ?**
-> C'est normal pour un petit logiciel qui n'est pas signé numériquement.
-> Clique sur **Informations complémentaires** puis **Exécuter quand même**.
+### ⚠️ Windows bloque l'installation ?
+
+GameNest n'est **pas encore signé numériquement** (c'est en cours). En attendant, Windows peut afficher un avertissement :
+
+- **« Windows a protégé votre PC »** (écran bleu) : clique sur **Informations complémentaires** puis **Exécuter quand même**.
+- **« Le Contrôle intelligent des applications a bloqué une application »** ou **« Erreur 4551 »** : ce PC bloque tous les logiciels non signés, sans bouton pour passer outre. Pour installer GameNest, ouvre **Sécurité Windows → Contrôle des applications et du navigateur → Paramètres du Contrôle intelligent des applications** et choisis **Désactivé**. Sur un Windows 11 à jour, tu peux le réactiver au même endroit plus tard.
+
+Le code de GameNest est entièrement visible dans ce dépôt.
 
 **Configuration requise :** Windows 10 ou 11, 64 bits. Rien d'autre à installer (.NET est inclus).
 
@@ -72,7 +77,16 @@ Désinstaller GameNest ne supprime pas ces fichiers : tu retrouves tout en le r�
 1. Clone le dépôt et ouvre `Nexus.slnx`
 2. **F5** pour lancer en mode débogage
 3. Pour créer le `.exe` : clic droit sur le projet → **Publier** (le profil est déjà configuré, résultat dans `Publish\`)
-4. Pour créer l'installateur : ouvre `Installer\Nexus.iss` avec [Inno Setup 6](https://jrsoftware.org/isinfo.php) → **Build → Compile**
+4. Pour créer l'installateur : ouvre `Installer\Nexus.iss` avec [Inno Setup](https://jrsoftware.org/isinfo.php) → **Build → Compile**
+
+## 🚀 Publier une nouvelle version
+
+Les versions officielles sont compilées automatiquement par GitHub :
+
+1. Envoie le code sur GitHub
+2. Onglet **Actions** → **Publier une version** → **Run workflow** → tape le numéro (ex : `1.1.0`)
+3. Quelques minutes plus tard, une Release en **brouillon** apparaît dans **Releases**, avec l'installateur dedans
+4. Écris la description et clique sur **Publish release**
 
 ## 📄 Licence
 

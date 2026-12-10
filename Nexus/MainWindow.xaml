@@ -119,7 +119,8 @@
                             Click="Settings_Click"
                             Style="{StaticResource SidebarButton}"/>
 
-                    <TextBlock Text="GAMENEST  •  VERSION 1.0"
+                    <TextBlock x:Name="VersionText"
+                               Text="GAMENEST"
                                Foreground="#4A4D63"
                                FontSize="10"
                                HorizontalAlignment="Center"

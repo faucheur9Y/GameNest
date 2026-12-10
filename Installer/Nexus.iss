@@ -5,12 +5,15 @@
 ;  2) Ouvrir ce fichier avec Inno Setup, puis Build > Compile
 ;  3) L'installateur est créé dans Installer\Output\
 ;
-;  Pour une nouvelle version : changer MyAppVersion ici
-;  (et <Version> dans Nexus\Nexus.csproj), puis republier et recompiler.
+;  Les versions publiques sont créées automatiquement par GitHub
+;  (onglet Actions > "Publier une version") : le numéro est passé ici
+;  avec /DMyAppVersion=x.y.z. La valeur ci-dessous sert aux tests locaux.
 ; ============================================================
 
 #define MyAppName "GameNest"
-#define MyAppVersion "1.0.0"
+#ifndef MyAppVersion
+  #define MyAppVersion "1.0.0"
+#endif
 #define MyAppExeName "GameNest.exe"
 
 [Setup]
